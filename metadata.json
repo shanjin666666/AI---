@@ -1,0 +1,6 @@
+{
+  "name": "AI 自由岛播放器",
+  "description": "一款科技感十足的智能音乐播放器，内置 Web Audio 实时数字合成器、频谱分析仪和歌词同步系统。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
