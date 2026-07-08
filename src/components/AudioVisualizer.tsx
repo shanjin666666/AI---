@@ -140,12 +140,12 @@ export function AudioVisualizer({ analyser, isPlaying, bassGlow }: AudioVisualiz
       ctx.lineTo(width, height / 2);
       ctx.stroke();
 
-      // HUD text
-      ctx.fillStyle = 'rgba(34, 211, 238, 0.12)';
-      ctx.font = '7px monospace';
-      ctx.fillText(`FREQ_PEAK: ${Math.round(bass * 1.2)}Hz`, 6, 10);
+      // HUD text — minimal, readable
+      ctx.fillStyle = 'rgba(34, 211, 238, 0.15)';
+      ctx.font = '8px monospace';
+      ctx.fillText(`${Math.round(bass * 1.2)}Hz`, 6, 10);
       ctx.textAlign = 'right';
-      ctx.fillText(`ENERGY: ${(energy * 100).toFixed(1)}%`, width - 6, 10);
+      ctx.fillText(`${(energy * 100).toFixed(0)}%`, width - 6, 10);
       ctx.textAlign = 'left';
 
       animationRef.current = requestAnimationFrame(render);
@@ -166,7 +166,7 @@ export function AudioVisualizer({ analyser, isPlaying, bassGlow }: AudioVisualiz
       <canvas ref={canvasRef} className="w-full h-full absolute inset-0 block" />
       <div className="absolute top-2 left-3 flex items-center space-x-1.5 px-1.5 py-0.5 rounded border border-white/10 bg-white/[0.04] text-[8px] font-mono text-cyan-400 select-none">
         <span className={`w-1 h-1 rounded-full ${isPlaying ? 'bg-cyan-500 animate-pulse' : 'bg-slate-600'}`}></span>
-        <span>{isPlaying ? 'SPECTRUM: LIVE' : 'SPECTRUM: IDLE'}</span>
+        <span>{isPlaying ? '频谱 · 播放中' : '频谱 · 待机'}</span>
       </div>
     </div>
   );

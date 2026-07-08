@@ -29,7 +29,7 @@ export default function App() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [volume, setVolume] = useState(0.5);
+  const [volume, setVolume] = useState(1);
   const [hasCustomFile, setHasCustomFile] = useState(false);
   const [customSong, setCustomSong] = useState<Song | null>(null);
   const [customLyricName, setCustomLyricName] = useState<string>('');
@@ -161,9 +161,12 @@ export default function App() {
       setCurrentTime(prev => {
         const nextTime = prev + delta;
         if (nextTime >= duration) {
-          // Reset to 0 and advance or stop
+          // Song ended — fully stop synth engine and reset state
+          if (synthEngineRef.current) {
+            synthEngineRef.current.stop();
+          }
           setIsPlaying(false);
-          return 0;
+          return duration; // Stay at end, don't reset to 0
         }
         return nextTime;
       });
@@ -209,9 +212,20 @@ export default function App() {
         audioRef.current.pause();
       }
     } else {
+      // If song has ended, restart from beginning
+      const hasEnded = duration > 0 && currentTime >= duration - 0.5;
+      const startTime = hasEnded ? 0 : currentTime;
+
+      if (hasEnded) {
+        setCurrentTime(0);
+        if (currentSong.type === 'audio' && audioRef.current) {
+          audioRef.current.currentTime = 0;
+        }
+      }
+
       setIsPlaying(true);
       if (currentSong.type === 'synth' && synthEngineRef.current) {
-        synthEngineRef.current.start(currentTime);
+        synthEngineRef.current.start(startTime);
       } else if (currentSong.type === 'audio') {
         safeAudioPlay();
       }
@@ -447,7 +461,14 @@ export default function App() {
           }
         }}
         onLoadedMetadata={handleAudioMetadataLoaded}
-        onEnded={handleNextSong}
+        onEnded={() => {
+          // Audio ended — stop and stay at end position
+          if (audioRef.current) {
+            audioRef.current.pause();
+          }
+          setCurrentTime(duration);
+          setIsPlaying(false);
+        }}
         className="hidden"
       />
 
@@ -460,18 +481,18 @@ export default function App() {
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <h1 className="text-sm font-bold tracking-widest text-slate-100 uppercase font-mono">ISLAND-CYBERDECK</h1>
-              <span className="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded border border-cyan-400/30 bg-cyan-950/30 text-cyan-400">TERM_v0.84</span>
+              <h1 className="text-sm font-bold tracking-widest text-slate-100 uppercase font-mono">AI 自由岛</h1>
+              <span className="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded border border-cyan-400/30 bg-cyan-950/30 text-cyan-400">CYBERDECK</span>
             </div>
-            <p className="text-[10px] text-slate-400 font-mono tracking-wide">DIGITAL ENVELOPE SYNTHESIZER AND PLAYBACK CONSOLE_</p>
+            <p className="text-[10px] text-slate-400 font-mono tracking-wide">自由之音 · 合成器播放控制台</p>
           </div>
         </div>
 
         {/* HUD system stats */}
-        <div className="flex items-center space-x-4 sm:space-x-6 text-[10px] font-mono text-slate-400">
-          <div className="hidden md:flex flex-col text-right">
-            <span>LINK_QUALITY: 100% SECURE</span>
-            <span className="text-cyan-500/60">SYS_BUFFER: SECURED_VIRTUAL</span>
+        <div className="flex items-center space-x-4 sm:space-x-6 text-[10px] font-mono text-slate-500">
+          <div className="hidden md:flex items-center space-x-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span>信号就绪</span>
           </div>
         </div>
       </header>
@@ -489,7 +510,7 @@ export default function App() {
                 <span className="w-1.5 h-1.5 rounded-full bg-yellow-500/50" />
                 <span className="w-1.5 h-1.5 rounded-full bg-cyan-500/50" />
               </div>
-              <div className="absolute top-2 right-4 text-[8px] font-mono text-cyan-400/50 select-none">HOLO_ROT_V1</div>
+              <div className="absolute top-2 right-4 text-[8px] font-mono text-cyan-400/50 select-none">SIDE_A</div>
 
               <AlbumCover
                 isPlaying={isPlaying}
@@ -563,7 +584,7 @@ export default function App() {
           <div className="w-full glass-card rounded-xl p-3">
             <h3 className="text-[10px] uppercase font-mono text-slate-400 mb-2 select-none flex items-center space-x-1">
               <Disc className="w-3.5 h-3.5 text-cyan-500" />
-              <span>CORE_CHANNELS_PLAYLIST:</span>
+              <span>播放列表</span>
             </h3>
             <div className="space-y-1">
               {songs.map((song, i) => {
@@ -609,15 +630,15 @@ export default function App() {
         <div className="flex items-center space-x-3">
           <div className="flex items-center space-x-1">
             <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-            <span>CHANNEL: {currentSong.title}</span>
+            <span>{currentSong.title}</span>
           </div>
           <span>|</span>
-          <span>AUDIO_STATUS: {isPlaying ? 'RENDER_RUNNING' : 'SYSTEM_PAUSED'}</span>
+          <span>{isPlaying ? '播放中' : '已暂停'}</span>
           <span>|</span>
-          <span>SOURCE: {currentSong.type === 'synth' ? 'VIRTUAL_WAVE_HARDWARE' : 'RAW_PCM_BUFFER_STREAM'}</span>
+          <span>{currentSong.type === 'synth' ? '合成器' : '音频流'}</span>
         </div>
         <div>
-          <span>POWERED BY GOOGLE DEEPMIND ANTIGRAVITY & WEB AUDIO SYNTH DECK © 2026</span>
+          <span>AI 自由岛 · 自由之音 © 2026</span>
         </div>
       </footer>
     </div>

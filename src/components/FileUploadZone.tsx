@@ -79,7 +79,7 @@ export function FileUploadZone({
         />
         {hasCustomFile ? (
           <div className="flex flex-col items-center space-y-1 w-full">
-            <span className="text-[10px] font-mono text-indigo-400 font-bold uppercase tracking-wider select-none">✓ ACTIVE AUDIO</span>
+            <span className="text-[10px] font-mono text-indigo-400 font-bold uppercase tracking-wider select-none">✓ 音频已加载</span>
             <div className="text-[11px] font-mono truncate max-w-full px-1 text-indigo-300" title={currentSongTitle}>
               {currentSongTitle}
             </div>
@@ -90,14 +90,14 @@ export function FileUploadZone({
               }}
               className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 mt-1 rounded bg-red-950/50 hover:bg-red-900/60 text-red-500 border border-red-500/20 active:scale-95 transition-all cursor-pointer"
             >
-              REMOVE_AUDIO
+              移除
             </button>
           </div>
         ) : (
           <div className="flex flex-col items-center space-y-0.5 select-none font-mono">
             <Upload className="w-5 h-5 text-cyan-500 mb-1" />
-            <span className="text-[11px] font-medium text-slate-305 uppercase">LOAD_AUDIO_SONG</span>
-            <span className="text-[8px] text-slate-500 tracking-wide uppercase">DRAG & DROP OR EXPLORE (MP3/WAV)</span>
+            <span className="text-[11px] font-medium text-slate-300 uppercase">上传音频</span>
+            <span className="text-[8px] text-slate-500 tracking-wide">拖放或点击选择 (MP3/WAV)</span>
           </div>
         )}
       </div>
@@ -134,7 +134,7 @@ export function FileUploadZone({
         />
         {customLyricName ? (
           <div className="flex flex-col items-center space-y-1 w-full">
-            <span className="text-[10px] font-mono text-cyan-400 font-bold uppercase tracking-wider select-none">✓ ACTIVE LYRIC</span>
+            <span className="text-[10px] font-mono text-cyan-400 font-bold uppercase tracking-wider select-none">✓ 歌词已加载</span>
             <div className="text-[11px] font-mono truncate max-w-full px-1 text-cyan-300" title={customLyricName}>
               {customLyricName}
             </div>
@@ -145,14 +145,14 @@ export function FileUploadZone({
               }}
               className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 mt-1 rounded bg-red-950/50 hover:bg-red-900/60 text-red-500 border border-red-500/20 active:scale-95 transition-all cursor-pointer"
             >
-              REMOVE_LYRICS
+              移除
             </button>
           </div>
         ) : (
           <div className="flex flex-col items-center space-y-0.5 select-none font-mono">
             <FileText className="w-5 h-5 text-cyan-500 mb-1" />
-            <span className="text-[11px] font-medium text-slate-305 uppercase">LOAD_LYRIC_LRC</span>
-            <span className="text-[8px] text-slate-500 tracking-wide uppercase">DRAG & DROP OR EXPLORE (LRC/KRC)</span>
+            <span className="text-[11px] font-medium text-slate-300 uppercase">上传歌词</span>
+            <span className="text-[8px] text-slate-500 tracking-wide">拖放或点击选择 (LRC/KRC)</span>
           </div>
         )}
       </div>

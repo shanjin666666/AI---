@@ -10,9 +10,9 @@ interface LyricsDisplayProps {
 }
 
 // Each lyric line occupies this many px of vertical space
-const LINE_HEIGHT = 52;
+const LINE_HEIGHT = 64;
 // Active line anchor: 2nd line from top (2 * LINE_HEIGHT)
-const ANCHOR_Y = 104;
+const ANCHOR_Y = 128;
 
 export function LyricsDisplay({ lyrics, currentTime, onSeekToLyric, isPlaying, meta }: LyricsDisplayProps) {
   // Find the currently active lyric index
@@ -52,9 +52,9 @@ export function LyricsDisplay({ lyrics, currentTime, onSeekToLyric, isPlaying, m
       <div className="shrink-0 flex items-center justify-between border-b border-white/10 px-4 py-2 text-[10px] uppercase font-mono text-cyan-400">
         <div className="flex items-center space-x-1.5">
           <span className="w-1.5 h-1.5 bg-cyan-400 animate-ping rounded-full" />
-          <span>Vocal_Holo_Lyrics</span>
+          <span>歌词同步</span>
         </div>
-        <span>Flow: On</span>
+        <span>{isPlaying ? '播放中' : '暂停'}</span>
       </div>
 
       {/* Metadata info block */}
@@ -122,7 +122,7 @@ export function LyricsDisplay({ lyrics, currentTime, onSeekToLyric, isPlaying, m
                 )}
 
                 {/* Timestamp tag */}
-                <div className={`text-[9px] font-mono mb-0.5 flex items-center space-x-1 transition-colors duration-300 ${
+                <div className={`text-[11px] font-mono mb-0.5 flex items-center space-x-1 transition-colors duration-300 ${
                   isActive ? 'text-cyan-400' : 'text-slate-600 group-hover:text-cyan-500/50'
                 }`}>
                   <span>{`[T+${String(Math.floor(line.time / 60)).padStart(2, '0')}:${String(Math.floor(line.time % 60)).padStart(2, '0')}]`}</span>
@@ -136,7 +136,7 @@ export function LyricsDisplay({ lyrics, currentTime, onSeekToLyric, isPlaying, m
                 </div>
 
                 {/* Lyric text */}
-                <div className={`text-sm sm:text-base font-sans tracking-wide leading-relaxed truncate w-full ${
+                <div className={`text-lg sm:text-xl font-sans tracking-wide leading-relaxed truncate w-full ${
                   isActive
                     ? 'text-cyan-300 font-medium shadow-glow translate-x-1'
                     : 'text-slate-400 hover:text-slate-200'
@@ -160,9 +160,9 @@ export function LyricsDisplay({ lyrics, currentTime, onSeekToLyric, isPlaying, m
       </div>
 
       {/* Footer */}
-      <div className="shrink-0 border-t border-cyan-500/10 px-4 py-1.5 text-[8px] font-mono text-slate-500 flex items-center justify-between">
-        <span>* CLICK ANY LYRIC ROW TO SEEK</span>
-        <span>FLOW_MODE: ACTIVE</span>
+      <div className="shrink-0 border-t border-cyan-500/10 px-4 py-1.5 text-[9px] font-mono text-slate-500 flex items-center justify-between">
+        <span>点击歌词跳转进度</span>
+        <span>同步播放</span>
       </div>
     </div>
   );

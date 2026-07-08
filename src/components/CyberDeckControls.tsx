@@ -108,9 +108,9 @@ export function CyberDeckControls({
         <div className="flex items-center justify-between text-[11px] font-mono text-cyan-500 select-none">
           <span className="flex items-center space-x-1">
             <span className={`w-1.5 h-1.5 rounded-full ${isPlaying ? 'bg-cyan-400 animate-ping' : 'bg-slate-600'}`} />
-            <span>{currentSong.id === 'uploaded_file' ? 'LOCAL_DECK_BUSY' : 'CORE_STREAM'}</span>
+            <span>{isPlaying ? '播放中' : '待机'}</span>
           </span>
-          <span className="text-slate-400">{currentSong.type === 'synth' ? 'SYNTH_PROMPT_EMULATOR' : 'MP3_SOURCE_LAYER'}</span>
+          <span className="text-slate-400">{currentSong.type === 'synth' ? '合成器' : '音频流'}</span>
         </div>
 
         {/* Outer track bar slider spacer */}
@@ -141,7 +141,7 @@ export function CyberDeckControls({
         {/* Timeline values */}
         <div className="flex items-center justify-between text-[10px] font-mono select-none">
           <span className="text-cyan-400">{formatTime(currentTime)}</span>
-          <span className="text-slate-500">LEN: {formatTime(duration)}</span>
+          <span className="text-slate-500">{formatTime(duration)}</span>
         </div>
       </div>
 
@@ -183,7 +183,7 @@ export function CyberDeckControls({
         <div className="flex items-center justify-between space-x-3 glass-card p-3 rounded-xl px-4 font-mono text-[11px]">
           <div className="flex items-center space-x-2 text-slate-400 select-none">
             <Volume2 className="w-4 h-4 text-cyan-500" />
-            <span>VOL_GAIN:</span>
+            <span>音量</span>
           </div>
           <div className="flex-1 flex items-center space-x-2">
             <input 
